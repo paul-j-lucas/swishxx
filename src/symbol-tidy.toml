@@ -74,13 +74,13 @@ ignore-symbols = [
 
 ["mod/id3/id3v2.h"]
 ignore-symbols = [
-  "id3v2_frame::Flags::Flag_Data_Length",
-  "id3v2_frame::Flags::Flag_File_Alter",
-  "id3v2_frame::Flags::Flag_Grouping",
-  "id3v2_frame::Flags::Flag_Read_Only",
-  "id3v2_frame::Flags::Flag_Tag_Alter",
-  "id3v2_header::Flags::Flag_Experimental",
-  "id3v2_header::Flags::Flag_Footer_Present",
+  "id3v2_frame::Flag_Data_Length",
+  "id3v2_frame::Flag_File_Alter",
+  "id3v2_frame::Flag_Grouping",
+  "id3v2_frame::Flag_Read_Only",
+  "id3v2_frame::Flag_Tag_Alter",
+  "id3v2_header::Flag_Experimental",
+  "id3v2_header::Flag_Footer_Present",
 ]
 
 ["pjl/fdbuf.h"]
