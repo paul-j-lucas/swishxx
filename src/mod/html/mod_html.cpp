@@ -74,7 +74,7 @@ static stack_type element_stack;
 
 ////////// local functions ////////////////////////////////////////////////////
 
-inline void new_file() {
+static inline void new_file() {
   element_stack.clear();
 }
 

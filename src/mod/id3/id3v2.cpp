@@ -63,7 +63,7 @@ using text_encoding = encoded_char_range::charset_type;
  * @return Returns said text label or null if the string doesn't represent an
  * integer ID or the ID is out of range.
  */
-inline id3v1_genre const* find_genre( char const *s, size_t len ) {
+static inline id3v1_genre const* find_genre( char const *s, size_t len ) {
   return ::strspn( s, "0123456789" ) < len ? 0 : find_genre( ::atoi( s ) );
 }
 

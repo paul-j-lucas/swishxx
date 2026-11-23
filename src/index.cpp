@@ -127,7 +127,9 @@ static void           load_old_index( char const *index_file_name );
 static void           max_out_limits();
 static void           merge_indicies( ostream& );
 static void           rank_full_index();
-extern "C" void       remove_temp_files( void );
+extern "C" {
+  static void         remove_temp_files( void );
+}
 static ostream&       usage( ostream& = cerr );
 static void           write_dir_index( ostream&, off_t* );
 static void           write_file_index( ostream&, off_t* );
@@ -152,7 +154,7 @@ static void           write_word_index( ostream&, off_t* );
  * @param buf The buffer to be written.
  * @param len The number of bytes in \a buf.
  */
-inline void my_write( ostream &o, void const *buf, size_t len ) {
+static inline void my_write( ostream &o, void const *buf, size_t len ) {
   o.write( reinterpret_cast<char const*>( buf ), len );
   assert_stream( o );
 }
@@ -177,7 +179,8 @@ inline void my_write( ostream &o, void const *buf, size_t len ) {
  * constant for a given word, hence the precomputation.
  * @return Returns a rank greater than zero.
  */
-inline int rank_word( int file_index, int occurences_in_file, double factor ) {
+static inline int rank_word( int file_index, int occurences_in_file,
+                             double factor ) {
   int const r = int(
     ( ::log( occurences_in_file ) + 10 ) * factor
     / file_info::ith_info( file_index )->num_words()
@@ -564,7 +567,7 @@ int main( int argc, char *argv[] ) {
  * @param file_count The number of files the word occurs in.
  * @return Returns \c true only if the word is too frequent.
  */
-bool is_too_frequent( char const *word, unsigned file_count ) {
+static bool is_too_frequent( char const *word, unsigned file_count ) {
   if ( file_count > word_files_max ) {
     if ( verbosity > 2 )
       cout << "\n  \"" << word << "\" discarded (" << file_count << " files)"
@@ -964,7 +967,7 @@ void rank_full_index() {
  * C library function \c atexit(3) and, because it's a C function, it expects C
  * linkage.
  */
-void remove_temp_files( void ) {
+static void remove_temp_files( void ) {
   for ( int i = 0; i < num_temp_files; ++i ) {
     string const temp_file_name = temp_file_name_prefix + itoa( i );
     ::unlink( temp_file_name.c_str() );

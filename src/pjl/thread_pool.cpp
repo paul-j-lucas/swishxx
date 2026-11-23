@@ -103,7 +103,7 @@ static void pthread_mutex_unlock_cleanup( void *arg ) {
  *
  * @param p Pointer to an instance of a thread_pool::thread.
  */
-void thread_pool_decrement_busy( void *p ) {
+static void thread_pool_decrement_busy( void *p ) {
   auto const t = static_cast<thread_pool::thread*>( p );
   MUTEX_LOCK( &t->pool_.t_busy_lock_, true );
   --t->pool_.t_busy_;
@@ -117,7 +117,7 @@ void thread_pool_decrement_busy( void *p ) {
  *
  * @param p Pointer to an instance of a thread_pool::thread.
  */
-extern "C" void thread_pool_thread_data_cleanup( void *p ) {
+static void thread_pool_thread_data_cleanup( void *p ) {
   auto const t = static_cast<thread_pool::thread*>( p );
 # ifdef DEBUG_threads
   cerr << "thread_pool_thread_data_cleanup(" << (unsigned long)t << ')' << endl;
@@ -251,7 +251,7 @@ void* thread_pool_thread_main( void *p ) {
     MUTEX_LOCK( &t->pool_.t_busy_lock_, true );
     ++t->pool_.t_busy_;
     MUTEX_UNLOCK();
-    pthread_cleanup_push( thread_pool_decrement_busy, t );
+    pthread_cleanup_push( &thread_pool_decrement_busy, t );
 
 #   ifdef DEBUG_threads
     cerr << "thread_pool_thread_main(): performing task" << endl;
@@ -281,9 +281,9 @@ void* thread_pool_thread_main( void *p ) {
  * C library function \c pthread_create() and, because it's a C function, it
  * expects C linkage.
  */
-void thread_pool_thread_once() {
+static void thread_pool_thread_once() {
   int const result = ::pthread_key_create(
-    &thread_pool::thread::thread_obj_key_, thread_pool_thread_data_cleanup
+    &thread_pool::thread::thread_obj_key_, &thread_pool_thread_data_cleanup
   );
   if ( result ) {
     error() << "could not create thread key" << error_string( result ) << endl;

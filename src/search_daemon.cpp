@@ -216,7 +216,7 @@ static int open_unix_socket() {
 /**
  * Sets the disposition for various signals.
  */
-void set_signal_handlers() {
+static void set_signal_handlers() {
   struct sigaction sa;
   ::memset( &sa, 0, sizeof sa );
   //

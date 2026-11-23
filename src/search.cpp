@@ -130,7 +130,7 @@ void                become_daemon();
 #endif /* WITH_SEARCH_DAEMON */
 static ostream&     write_file_info( ostream&, char const* );
 
-inline omanip<char const*> index_file_info( int index ) {
+static inline omanip<char const*> index_file_info( int index ) {
   return omanip<char const*>( write_file_info, files[ index ] );
 }
 

@@ -66,7 +66,7 @@ bool                                mail_indexer::did_last_header_;
  * @param end The pointer to the end of the range to check.
  * @return Returns \c true only if it's a newline.
  */
-inline bool is_newline( char const *c, char const *end ) {
+static inline bool is_newline( char const *c, char const *end ) {
   return (c[0] == '\r' && c+1 != end && c[1] == '\n') || *c == '\n';
 }
 

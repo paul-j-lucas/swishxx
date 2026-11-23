@@ -37,10 +37,10 @@ namespace PJL {
 extern "C" {
   using thread_start_function_type = void* (*)( void* );
 
-  void  thread_pool_decrement_busy( void* );
-  void  thread_pool_thread_data_cleanup( void* );
-  void* thread_pool_thread_main( void* );
-  void  thread_pool_thread_once();
+  static void  thread_pool_decrement_busy( void* );
+  static void  thread_pool_thread_data_cleanup( void* );
+         void* thread_pool_thread_main( void* );
+  static void  thread_pool_thread_once();
 }
 
 /**
@@ -124,7 +124,7 @@ public:
      * @param start_func The function that is called upon thread creation.
      */
     explicit thread( thread_pool &pool, thread_start_function_type start_func =
-                     thread_pool_thread_main );
+                     &thread_pool_thread_main );
 
     virtual thread* create( thread_pool& ) const = 0;
     virtual void main( argument_type ) = 0;
