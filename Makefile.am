@@ -25,7 +25,9 @@ EXTRA_DIST =		bootstrap \
 			m4/gnulib-cache.m4 \
 			README.md \
 			README.Solaris \
-			INSTALL.unix
+			INSTALL.unix \
+			src/include-tidy.toml \
+			src/symbol-tidy.toml
 
 dist-hook:
 	find $(distdir) -name .DS_Store -exec rm -f {} \;
