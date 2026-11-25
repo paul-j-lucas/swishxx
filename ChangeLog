@@ -1,3 +1,19 @@
+2026-11-25  Paul J. Lucas <7366785+paul-j-lucas@users.noreply.github.com>
+
+   * Makefile.am: Added {include|symbol}-tidy.toml to EXTRA_DIST.
+
+2026-11-23  Paul J. Lucas <7366785+paul-j-lucas@users.noreply.github.com>
+
+   * index.cpp, mod/html/mod_html.cpp, mod/id3/id3v2.cpp,
+     mod/mail/mod_mail.cpp, pjl/thread_pool.cpp, pjl/thread_pool.h, search.cpp,
+     search_daemon.cpp: Removed unnecessary external linkage.
+   * symbol-tidy.toml: Removed Flags::
+
+2026-11-13  Paul J. Lucas <7366785+paul-j-lucas@users.noreply.github.com>
+
+   * src/Makefile.am, include-tidy.am, symbol-tidy.toml: Added stidy target.
+   * extract.cpp, search.cpp: Removed unnecessary declarations.
+
 2026-11-06  Paul J. Lucas <7366785+paul-j-lucas@users.noreply.github.com>
 
    * encoded_char.h: Removed encoded_char_range::encoded_char_range() -- not
