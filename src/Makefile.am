@@ -25,6 +25,11 @@ bin_PROGRAMS =	index search extract
 AM_CXXFLAGS =	$(SWISHXX_CXXFLAGS)
 AM_CPPFLAGS =	-I$(top_srcdir)/lib -I$(top_builddir)/lib -I. -L$(top_srcdir)/lib
 
+TIDY_FLAGS =	-Xtidy --compiler=$(CXX) -Xtidy --error=never -Xtidy --files=-
+ITIDY_FLAGS =	$(TIDY_FLAGS) -Xtidy --verbose=F
+STIDY_FLAGS =	$(TIDY_FLAGS) -Xtidy --verbose=F
+TIDY_CXXFLAGS =	$(CXXFLAGS) $(AM_CXXFLAGS) $(CPPFLAGS) $(AM_CPPFLAGS) -xc++
+
 ########## index ##############################################################
 
 index_SOURCES =		conf_var.cpp \
@@ -154,13 +159,10 @@ extract_LDADD =		$(top_builddir)/src/charsets/libcharsets.a \
 			$(top_builddir)/src/pjl/libpjl.a \
 			$(top_builddir)/lib/libgnu.a
 
-include $(top_srcdir)/src/include-tidy.am
-
-STIDY_FLAGS =	-Xtidy --files=- \
-		-Xtidy --verbose=F \
-		-Xtidy --error=never
+itidy:
+	@find . -name '*.cpp' | include-tidy $(ITIDY_FLAGS) $(TIDY_CXXFLAGS)
 
 stidy:
-	@find . -name '*.cpp' | symbol-tidy $(STIDY_FLAGS) $(TIDY_CXXFLAGS)
+	find . -name '*.cpp' | symbol-tidy $(STIDY_FLAGS) $(TIDY_CXXFLAGS)
 
 # vim:set noet sw=8 ts=8:
