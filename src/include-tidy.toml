@@ -24,7 +24,7 @@
 ##
 
 [config.h]
-ignore-as-argument = true
+ignore-path = true
 first = true
 keep = true
 
@@ -38,7 +38,7 @@ keep-includes = "pjl/less.h"
 keep-includes = "sys/types.h"
 
 [do_file.cpp]
-ignore-as-argument = true
+ignore-path = true
 
 [extract.cpp]
 keep-includes = [
@@ -85,7 +85,7 @@ keep-includes = [
 ]
 
 [search_options.cpp]
-ignore-as-argument = true
+ignore-path = true
 
 [SocketAddress.cpp]
 keep-includes = "sys/types.h"

@@ -31,6 +31,7 @@
 #include "indexer.h"
 #include "meta_id.h"
 #include "pjl/less.h"
+#include "pjl/mmap_file.h"
 #include "TitleLines.h"
 #include "util.h"
 #include "Verbosity.h"

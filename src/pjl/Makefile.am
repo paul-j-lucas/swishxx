@@ -34,6 +34,4 @@ if MULTI_THREADED
 libpjl_a_SOURCES+=	thread_pool.cpp
 endif
 
-include $(top_srcdir)/src/include-tidy.am
-
 # vim:set noet sw=8 ts=8:

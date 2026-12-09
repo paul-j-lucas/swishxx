@@ -37,6 +37,4 @@ if WITH_UTF16
 libcharsets_a_SOURCES+= utf16.cpp
 endif
 
-include $(top_srcdir)/src/include-tidy.am
-
 # vim:set noet sw=8 ts=8:

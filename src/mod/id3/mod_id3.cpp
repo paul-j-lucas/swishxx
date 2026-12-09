@@ -27,6 +27,8 @@
 #include "id3v1.h"
 #include "id3v2.h"
 #include "indexer.h"
+#include "meta_id.h"
+#include "pjl/mmap_file.h"
 
 // standard
 #include <cassert>

@@ -23,10 +23,15 @@
 #include "config.h"
 #include "mod_rtf.h"
 #include "AssociateMeta.h"
+#include "encoded_char.h"
 #include "indexer.h"
 #include "iso8859-1.h"
+#include "meta_id.h"
 #include "pjl/hash.h"
+#include "pjl/mmap_file.h"
+#include "swishxx-config.h"
 #include "TitleLines.h"
+#include "util.h"
 #include "word_util.h"
 
 // standard

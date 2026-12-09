@@ -22,8 +22,10 @@
 // local
 #include "config.h"
 #include "charsets/charsets.h"
+#include "encoded_char.h"
 #include "encodings/encodings.h"
 #include "indexer.h"
+#include "meta_id.h"
 #include "mod_mail.h"
 
 // standard

@@ -33,6 +33,4 @@ if WITH_QUOTED_PRINTABLE
 libencodings_a_SOURCES+= quoted_printable.cpp
 endif
 
-include $(top_srcdir)/src/include-tidy.am
-
 # vim:set noet sw=8 ts=8:

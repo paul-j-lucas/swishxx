@@ -28,6 +28,7 @@
 #include "id3v1.h"
 #include "indexer.h"
 #include "pjl/less.h"
+#include "swishxx-config.h"
 #include "util.h"
 #include "word_util.h"
 
