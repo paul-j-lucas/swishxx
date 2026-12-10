@@ -71,6 +71,21 @@ keep-includes = "pjl/less.h"
 [meta_id.h]
 keep-includes = "pjl/less.h"
 
+["mod/html/elements.h"]
+keep-includes = "pjl/less.h"
+
+["mod/html/entities.h"]
+keep-includes = "pjl/less.h"
+
+["mod/id3/id3v2.cpp"]
+keep-includes = "pjl/less.h"
+
+["mod/latex/commands.h"]
+keep-includes = "pjl/less.h"
+
+["mod/mail/mod_mail.cpp"]
+keep-includes = "pjl/less.h"
+
 [search.cpp]
 keep-includes = [
   "pjl/less.h",
@@ -105,8 +120,5 @@ keep-includes = [
 
 [WordThreshold.cpp]
 keep-includes = "sys/types.h"
-
-[word_util.h]
-keep-includes = "cstring"
 
 # vim:se et sw=2 ts=2:
