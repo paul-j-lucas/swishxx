@@ -24,9 +24,9 @@
 ##
 
 [config.h]
+first-include = true
 ignore-path = true
-first = true
-keep = true
+keep-include = true
 
 [conf_var.h]
 keep-includes = "pjl/less.h"
