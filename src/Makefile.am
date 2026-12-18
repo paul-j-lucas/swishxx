@@ -163,6 +163,6 @@ itidy:
 	@find . -name '*.cpp' | include-tidy $(ITIDY_FLAGS) $(TIDY_CXXFLAGS)
 
 stidy:
-	find . -name '*.cpp' | symbol-tidy $(STIDY_FLAGS) $(TIDY_CXXFLAGS)
+	@find . -name '*.cpp' | symbol-tidy $(STIDY_FLAGS) $(TIDY_CXXFLAGS)
 
 # vim:set noet sw=8 ts=8:
