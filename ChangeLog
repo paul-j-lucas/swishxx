@@ -1,3 +1,23 @@
+2026-12-18  Paul J. Lucas <7366785+paul-j-lucas@users.noreply.github.com>
+
+   * src/Makefile.am: Added @.
+
+2026-12-15  Paul J. Lucas <7366785+paul-j-lucas@users.noreply.github.com>
+
+   * include-tidy.toml: Updated to latest include-tidy.
+
+2026-12-09  Paul J. Lucas <7366785+paul-j-lucas@users.noreply.github.com>
+
+   * include-tidy.toml: Elimination of include-tidy.toml in subdirectories.
+   * src/charsets/Makefile.am, src/encodings/Makefile.am, include-tidy.toml,
+     src/mod/html/Makefile.am, mod/html/mod_html.cpp, src/mod/id3/Makefile.am,
+     mod/id3/id3v2.cpp, mod/id3/mod_id3.cpp, src/mod/latex/Makefile.am,
+     src/mod/mail/Makefile.am, mod/mail/mod_mail.cpp, mod/mail/vcard.cpp,
+     src/mod/man/Makefile.am, mod/man/mod_man.cpp, src/mod/rtf/Makefile.am,
+     mod/rtf/mod_rtf.cpp, src/pjl/Makefile.am, pjl/thread_pool.cpp: Include
+     fixes.
+   * src/Makefile.am: Updated for include-tidy 4.0.
+
 2026-11-25  Paul J. Lucas <7366785+paul-j-lucas@users.noreply.github.com>
 
    * Makefile.am: Added {include|symbol}-tidy.toml to EXTRA_DIST.
